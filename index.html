@@ -17,8 +17,8 @@
     --line:#d9d1c3; --yellow:#ffd338; --wa:#1fb855; --wa-d:#0c6b2f; --tg:#2aa3df; --red:#e2412d;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;overflow-x:hidden}
-  body{overflow-x:hidden}
+  html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+  body{overflow-x:hidden;overflow-x:clip}
   body{background:var(--paper);color:var(--ink);font-family:Onest,system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
   img{display:block;max-width:100%}
   a{color:inherit}
@@ -149,10 +149,28 @@
   .n span{font-size:13.5px;opacity:.9;line-height:1.3;display:block}
   @media(max-width:560px){.n b{font-size:16px;hyphens:auto}.n span{font-size:12.5px}.n div{left:12px;right:12px;bottom:12px}}
 
+  /* ниши строкой */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chips span{font-size:15px;font-weight:700;background:#fff;border:2px solid var(--line);padding:8px 14px;border-radius:999px}
+  .phones3{display:grid;gap:40px;margin-top:44px;grid-template-columns:minmax(0,1fr)}
+  .phones3 .demo{min-width:0;scroll-margin-top:24px}
+  @media(min-width:1000px){.phones3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:999px){
+    .phones3{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px 0 0;padding:0 0 12px;scrollbar-width:none}
+    .phones3::-webkit-scrollbar{display:none}
+    .phones3 .demo{flex:0 0 min(86%,360px);scroll-snap-align:start}
+    .phones3 .demo p.d{font-size:15px;min-height:94px}
+  }
+  .swipe{font-family:"JetBrains Mono",monospace;font-size:13px;color:#a49c92;margin-top:10px}
+  @media(min-width:1000px){.swipe{display:none}}
+  .shot{border-radius:18px;overflow:hidden;border:2px solid var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.12);margin-bottom:12px}
+  .shot img{width:100%;aspect-ratio:780/1100;object-fit:cover;object-position:top}
   /* работы */
-  .works{display:grid;gap:12px;margin-top:34px}
-  @media(min-width:760px){.works{grid-template-columns:1fr 1fr}}
-  .w{border-top:3px solid var(--ink);padding:18px 0 8px}
+  .works{display:grid;gap:14px;margin-top:34px;grid-template-columns:1fr 1fr}
+  .works .w.wide{grid-column:1/-1}
+  @media(min-width:860px){.works{grid-template-columns:repeat(4,1fr)}.works .w.wide{grid-column:auto}}
+  @media(max-width:560px){.works .w h3{font-size:19px}.works .w p{font-size:15px}}
+  .w{border-top:3px solid var(--ink);padding:14px 0 8px}
   .w .tag{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
   .w h3{font-size:24px;margin:8px 0;letter-spacing:-.02em;line-height:1.1}
   .w p{color:var(--ink2)}
@@ -212,7 +230,7 @@
   </div>
 </header>
 
-<div class="tape" aria-hidden="true"><div>WhatsApp<i>✦</i>Kaspi<i>✦</i>1С<i>✦</i>Telegram<i>✦</i>Instagram<i>✦</i>2ГИС<i>✦</i>CRM<i>✦</i>Голосовые<i>✦</i>Отчёты<i>✦</i>Склад<i>✦</i>WhatsApp<i>✦</i>Kaspi<i>✦</i>1С<i>✦</i>Telegram<i>✦</i>Instagram<i>✦</i>2ГИС<i>✦</i>CRM<i>✦</i>Голосовые<i>✦</i>Отчёты<i>✦</i>Склад<i>✦</i></div></div>
+<div class="tape" aria-hidden="true"><div>WhatsApp<i>✦</i>Kaspi<i>✦</i>1С<i>✦</i>Telegram<i>✦</i>Instagram<i>✦</i>Заявки<i>✦</i>CRM<i>✦</i>Голосовые<i>✦</i>Отчёты<i>✦</i>Склад<i>✦</i>WhatsApp<i>✦</i>Kaspi<i>✦</i>1С<i>✦</i>Telegram<i>✦</i>Instagram<i>✦</i>Заявки<i>✦</i>CRM<i>✦</i>Голосовые<i>✦</i>Отчёты<i>✦</i>Склад<i>✦</i></div></div>
 
 <section id="check">
   <div class="wrap">
@@ -225,18 +243,14 @@
         <label class="pain"><input type="checkbox" value="Голосовые слушаем потом"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd338" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Голосовые от клиентов откладывают на «послушаю потом»</label>
         <label class="pain"><input type="checkbox" value="Одни и те же вопросы по 20 раз"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd338" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>На «сколько стоит» и «есть в наличии» отвечаете по 20 раз в день</label>
         <label class="pain"><input type="checkbox" value="Оплаты Kaspi сверяем по скриншотам"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd338" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Оплаты Kaspi сверяете по скриншотам вечером, на глаз</label>
-        <label class="pain"><input type="checkbox" value="Продажи пишем на листочек, потом в 1С"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd338" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Продажи пишут на листочек, а вечером кто то вбивает их в 1С руками</label>
-        <label class="pain"><input type="checkbox" value="Продажи за вчера узнаю через бухгалтера"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd338" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Чтобы узнать продажи за вчера, звоните бухгалтеру и ждёте скрин</label>
-        <label class="pain"><input type="checkbox" value="Не видно, что заканчивается на складе"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd338" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Что заканчивается на складе, знает только один человек</label>
-        <label class="pain"><input type="checkbox" value="Товар лежит месяцами"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd338" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Товар лежит на складе по полгода, деньги в нём просто заморожены</label>
-        <label class="pain"><input type="checkbox" value="Долги клиентов в тетрадке"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd338" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Кто сколько должен, записано в тетрадке или держится в голове</label>
+        <label class="pain"><input type="checkbox" value="Продажи за вчера узнаю через бухгалтера"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd338" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Чтобы узнать продажи за вчера, звоните бухгалтеру и ждёте скрин. А продавцы пишут на листочек</label>
+        <label class="pain"><input type="checkbox" value="Не видно, что заканчивается на складе"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd338" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Что заканчивается и что лежит месяцами, знает только один человек</label>
         <label class="pain"><input type="checkbox" value="Клиенты в переписках менеджера"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd338" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Вся база клиентов в телефоне менеджера. Ушёл менеджер, ушли и клиенты</label>
         <label class="pain"><input type="checkbox" value="Не знаю, какая реклама приносит продажи"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd338" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Платите за рекламу, но не знаете, какая именно приносит продажи</label>
-        <label class="pain"><input type="checkbox" value="КП и счета делаем вручную"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd338" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Счета, КП и договоры каждый раз собирают вручную в Word и Excel</label>
       </div>
       <aside class="score">
         <img src="img/pain.jpg" alt="">
-        <div class="num"><span id="cnt">0</span> <small>из 12</small></div>
+        <div class="num"><span id="cnt">0</span> <small>из 8</small></div>
         <p id="cmt">Отметьте пункты слева. Потом одной кнопкой отправите их мне, и я скажу, что из этого можно убрать.</p>
         <a class="btn wa js-wa" href="#" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
@@ -251,10 +265,28 @@
   <div class="wrap">
     <span class="kicker">Как это выглядит</span>
     <h2>Было руками. <span style="color:var(--yellow)">Стало само.</span></h2>
-    <p class="sub">Два примера того, что я делаю. Под каждый бизнес настраиваю своё.</p>
-    <div class="phones">
-      <div class="demo reveal">
-        <h3>Утро владельца</h3>
+    <p class="sub">Три примера того, что я делаю. Под каждый бизнес настраиваю своё.</p>
+    <p class="swipe">листайте →</p>
+    <div class="phones3">
+      <div class="demo reveal" id="zayavki">
+        <h3>Заявка пришла ночью</h3>
+        <p class="d">Клиент пишет с рекламы в 23:14. Бот отвечает за минуту, уточняет и записывает на замер. Утром у вас готовая заявка, а клиент не ушёл к соседу.</p>
+        <div class="phone wa"><div class="screen">
+          <div class="bar"><div class="av">🛋️</div><div>Кухни на заказ<small>онлайн</small></div></div>
+          <div class="wachat">
+            <div class="sys">Сегодня</div>
+            <div class="in">Здравствуйте, сколько стоит кухня 3 метра?<div class="t" style="font-size:11px;color:#8a8a8a;text-align:right">23:14</div></div>
+            <div class="out">Здравствуйте! Кухня 3 метра у нас от 650 000 ₸, точнее зависит от фасадов и столешницы 🙂<br><br>Замер бесплатный. Удобно в субботу утром?<div class="t" style="font-size:11px;color:#8a8a8a;text-align:right">23:15</div></div>
+            <div class="in">Давайте в субботу, в 11<div class="t" style="font-size:11px;color:#8a8a8a;text-align:right">23:17</div></div>
+            <div class="out">Записала на субботу 11:00 ✅ Напишите адрес, и накануне пришлю напоминание<div class="t" style="font-size:11px;color:#8a8a8a;text-align:right">23:17</div></div>
+            <div class="sys" style="background:#fff3c4;color:#6b5a14">📋 Заявка в CRM · замер сб 11:00 · менеджеру уведомление</div>
+          </div>
+        </div></div>
+        <div class="ex">* пример, цифры условные</div>
+      </div>
+
+      <div class="demo reveal" id="otchet">
+        <h3>Отчёт сам приходит владельцу</h3>
         <p class="d">В 9:00 из 1С в Telegram само приходит главное. Не нужно звонить бухгалтеру и ждать скрин.</p>
         <div class="phone tg"><div class="screen">
           <div class="bar"><div class="av">1С</div><div>Отчёт по магазину<small>бот</small></div></div>
@@ -278,7 +310,7 @@
         </div></div>
         <div class="ex">* пример, цифры условные</div>
       </div>
-      <div class="demo reveal">
+      <div class="demo reveal" id="golos">
         <h3>Клиент прислал голосовое</h3>
         <p class="d">Бот слушает голосовое, понимает, что нужно, считает цену и отправляет ссылку на оплату Kaspi. Вам приходит уже оплаченный заказ.</p>
         <div class="phone wa"><div class="screen">
@@ -305,28 +337,18 @@
     <h2>Вам не нужно знать, что заказать. <span class="mark">Я подскажу</span></h2>
     <p class="sub">Обычно начинаем с одной задачи, которая болит сильнее всего. Остальное подключаем, когда первое уже работает.</p>
     <div class="svc">
-      <div class="s big"><div class="no">01</div><h3>Ответы клиентам за секунды</h3><p>Бот в WhatsApp, Instagram и Telegram отвечает днём и ночью, понимает голосовые, говорит на русском и казахском, записывает и передаёт вам готовых клиентов.</p></div>
-      <div class="s"><div class="no">02</div><h3>Оплаты Kaspi без скриншотов</h3><p>Ссылка на оплату, проверка, напоминание тем, кто не оплатил. Вы видите, кто заплатил, без ручной сверки.</p></div>
-      <div class="s"><div class="no">03</div><h3>Отчёты из 1С в телефон</h3><p>Продажи, остатки, долги и то, что лежит без движения. Каждое утро в Telegram или WhatsApp.</p></div>
-      <div class="s"><div class="no">04</div><h3>Заказ поставщику сам</h3><p>Система видит, что заканчивается, и собирает список заказа. Вам остаётся нажать «отправить».</p></div>
-      <div class="s"><div class="no">05</div><h3>Все клиенты в одном месте</h3><p>CRM под ваш процесс: заявки, этапы, оплаты, напоминания. База остаётся у бизнеса, а не в телефоне менеджера.</p></div>
-      <div class="s"><div class="no">06</div><h3>Видно, какая реклама продаёт</h3><p>Связываю рекламу, переписки и оплаты. Понятно, куда вкладывать деньги, а что отключить.</p></div>
+      <div class="s big"><div class="no">01</div><h3>Ответ клиенту за минуту, днём и ночью</h3><p>Бот в WhatsApp, Instagram и Telegram отвечает сразу, понимает голосовые, говорит на русском и казахском и передаёт вам готового клиента.</p></div>
+      <div class="s"><div class="no">02</div><h3>Оплаты Kaspi без скриншотов</h3><p>Ссылка на оплату, проверка, напоминание тем, кто не оплатил. Видно, кто заплатил, без ручной сверки.</p></div>
+      <div class="s"><div class="no">03</div><h3>Отчёты из 1С в телефон</h3><p>Продажи, остатки, долги, что лежит без движения и что пора заказать поставщику. Каждое утро в Telegram.</p></div>
+      <div class="s"><div class="no">04</div><h3>Все клиенты и реклама в одном месте</h3><p>CRM под ваш процесс: заявки, этапы, оплаты. База остаётся у бизнеса, и видно, какая реклама приносит продажи.</p></div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:20px">
+<section style="padding-top:0">
   <div class="wrap">
-    <span class="kicker">Для кого</span>
-    <h2>Для бизнеса, где много клиентов и рутины</h2>
-    <div class="niches">
-      <div class="n"><img src="img/n-stroy.jpg" alt=""><div><b>Стройматериалы</b><span>тысячи позиций, долги, заказ поставщикам</span></div></div>
-      <div class="n"><img src="img/n-sklad.jpg" alt=""><div><b>Магазины и склады</b><span>остатки, продажи, отчёты из 1С</span></div></div>
-      <div class="n"><img src="img/n-auto.jpg" alt=""><div><b>Автозапчасти и СТО</b><span>подбор, наличие, запись, напоминания</span></div></div>
-      <div class="n"><img src="img/n-mebel.jpg" alt=""><div><b>Мебель и ремонт</b><span>замеры, сметы, оплаты по этапам</span></div></div>
-      <div class="n"><img src="img/n-salon.jpg" alt=""><div><b>Салоны и студии</b><span>запись, напоминания, повторные визиты</span></div></div>
-      <div class="n"><img src="img/n-clinic.jpg" alt=""><div><b>Клиники и услуги</b><span>ответы, запись, оплата заранее</span></div></div>
-    </div>
+    <span class="kicker">Чаще всего работаю с</span>
+    <div class="chips"><span>Стройматериалы</span><span>Магазины и склады</span><span>Автозапчасти и СТО</span><span>Мебель и ремонт</span><span>Салоны и студии</span><span>Клиники и курсы</span></div>
   </div>
 </section>
 
@@ -334,12 +356,12 @@
   <div class="wrap">
     <span class="kicker">Что уже сделал</span>
     <h2>Реальные работы</h2>
-    <p class="sub">Покажу вживую на созвоне.</p>
+    <p class="sub">Подробно покажу на созвоне.</p>
     <div class="works">
-      <div class="w"><span class="tag">Платформа обучения</span><h3>Онлайн-школа логистики</h3><p>Своя платформа для курса: уроки, приём оплат, личные кабинеты учеников. Платформа принадлежит школе, а не арендуется.</p></div>
-      <div class="w"><span class="tag">ИИ-продавец</span><h3>Бот, который сам ищет клиентов</h3><p>Находит компании в 2ГИС, пишет первым в WhatsApp, понимает голосовые, отвечает и договаривается о созвоне.</p></div>
-      <div class="w"><span class="tag">ИИ для оптики</span><h3>Примерка оправ по фото</h3><p>Клиент загружает своё фото и видит, как на нём сидят очки из каталога. Без поездки в салон.</p></div>
-      <div class="w"><span class="tag">Контент на автомате</span><h3>Автопостинг в Threads и Telegram</h3><p>Посты выходят по расписанию с сервера, комментарии собираются в Telegram. Мои соцсети ведутся так же.</p></div>
+      <div class="w"><div class="shot"><img src="img/w-mira.jpg" alt="Платформа Логистика PRO"></div><span class="tag">Платформа обучения</span><h3>Онлайн-школа логистики</h3><p>Уроки, приём оплат и кабинеты учеников. Платформа принадлежит школе, а не арендуется.</p></div>
+      <div class="w"><div class="shot"><img src="img/w-optica.jpg" alt="ИИ-примерка оправ"></div><span class="tag">Демо для салона оптики</span><h3>Примерка оправ по фото</h3><p>Клиент делает селфи и видит, как на нём сидят очки из каталога. Без поездки в салон.</p></div>
+      <div class="w wide"><span class="tag">ИИ-продавец</span><h3>Бот, который сам ищет клиентов</h3><p>Находит компании, которые крутят рекламу, пишет первым в WhatsApp, понимает голосовые, отсеивает автоответчики и отдаёт мне горячих клиентов.</p></div>
+      <div class="w wide"><span class="tag">Контент на автомате</span><h3>Автопостинг в Threads и Telegram</h3><p>Посты выходят по расписанию с сервера, комментарии с вопросами приходят в Telegram.</p></div>
     </div>
   </div>
 </section>
@@ -372,7 +394,7 @@
 <section class="final">
   <div class="wrap">
     <h2>Расскажите, как у вас сейчас. Остальное сделаю я</h2>
-    <p class="sub">Каждое сообщение читаю сам и отвечаю в течение дня.</p>
+    <p class="sub">Каждое сообщение читаю сам. Отвечаю обычно в течение часа.</p>
     <div class="btns">
       <a class="btn wa js-wa" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
